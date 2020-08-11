@@ -63,3 +63,5 @@ window.getComputedStyle(element).color
 일반적인 방법으로는 DOM 요소를 canvas 객체로 변형시킬 수 없습니다. 그러나 우리는 html2Canvas라는 라이브러리를 사용하여 이를 해결할 수 있습니다.
 
 DOM Tree를 cnavas 객체로 변형하기 위해 우리는 html2Cnavas라는 오픈소스 라이브러리를 사용합니다.
+
+(작성 중)
