@@ -20,7 +20,8 @@
 
 실행 시키려는 크롬 익스텐션을 로컬 브라우저에 설치 시, 익스텐션 개발자가 작성한 content 스크립트 파일이 지정된 웹 페이지 또는 모든 웹 페이지에 접속하면 해당 웹 페이지 내 content.js 파일이 삽입되어 실행됩니다.
 
-### 실제 사용 색상 정보 가져오기 (window.getComputedStyle())
+
+## 실제 사용 색상 정보 가져오기 (window.getComputedStyle())
 
 ![image](https://user-images.githubusercontent.com/13481627/89920508-70ae3b00-dc37-11ea-9eef-818cd69be6d4.png)
 
@@ -56,7 +57,8 @@ window.getComputedStyle(element).color
 
 이를 이용하여, DOM Tree 중 Body 요소를 시작으로 모든 DOM Tree를 탐색하며 각 DOM에 적용된 색상 데이터를 저장합니다.
 
-### DOM 요소에서 canvas 데이터 가져오기(이미지 제외, document 복사) (html2Canvas)
+
+## DOM 요소에서 canvas 데이터 가져오기(이미지 제외, document 복사) (html2Canvas)
 
 우리는 DOM Tree 객체를 canvas 객체로 변형할 필요가 있습니다. 현재 그려진 웹 페이지 화면에서 각 픽셀 별 색상 데이터를 추출하기 위해서 입니다. 이에 대한 자세한 사항은 '**canvas에서 색상 데이터 가져오기**' 주제에서 설명하도록 할 것입니다.
 
@@ -80,12 +82,44 @@ DOM Tree를 cnavas 객체로 변형하기 위해 우리는 html2Cnavas라는 오
 
 이 canvas 객체 데이터를 이용해서 웹 페이지에서 사용된 색상 데이터를 추출할 것입니다.
 
-### canvas에서 색상 데이터 가져오기
+
+## canvas에서 색상 데이터 가져오기
 
 canvas 데이터에서 각 픽셀 별 rgb 데이터를 추출하는 방법은 다음과 같습니다.
 
 ```
-const rgb = canvas.getContext("2d").getImageData(canvas.width, canvas.height);
-```
+const colorInfo = canvas.getContext("2d").getImageData(canvas.width, canvas.height);
 
-(작성 중)
+for(let i = 0; i < colorInfo.length; i+=4){
+  const r = colorInfo[i];
+  const g = colorInfo[i+1];
+  const b = colorInfo[i+2];
+  const a = colorInfo[i+3];
+}
+```
+위 코드와 같은 방식으로 각 픽셀의 RGB 데이터를 그룹화 시킬 수 있습니다. **new Map()** 객체를 이용하여 각 RGB 데이터를 탐색, 그룹화 및 각 그룹에서 특정 RGB 데이터를 탐색하여 카운트를 매깁니다.
+
+new Map()객체에 대한 자세한 내용은 아래 링크를 참고 바랍니다.
+
+https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Map
+
+
+## Canvas 데이터와 실제 사용된 데이터 매칭하기
+
+canvas에서 추출하여 그룹화시킨 색상 데이터와 앞 단에서 실제 DOM Tree의 style로 적용한 CSS 색상 정보를 서로 매칭하여, 맞지 않는 색상 그룹 데이터에서 제거할 필요가 있습니다.
+
+이러한 과정이 있는 이유는, canvas로 그려진 색상 사이의 영역이 완벽하게 분리되지 않기 때문입니다.
+
+
+아래 예시를 통해 더 자세하게 설명 드리겠습니다.
+
+![image](https://user-images.githubusercontent.com/13481627/89992822-cd096d00-dcc0-11ea-833a-6fed702eb47c.png)
+
+위 이미지에 표시한 영역처럼 색상이 변경되는 부분이 canvas 객체 내에서는 완벽하게 색상이 변경되지 않고, 변경되는 (그라데이션과 같은)과정에 대한 수 많은 색상 데이터를 포함하고 있습니다. 
+
+따라서 이러한 색상들은 의미 없는 불필요한 색상 데이터이므로 제거해줄 필요가 있습니다.
+
+이러한 과정을 통해 유효한 색상 정보만 담긴 데이터를 content.js에서 popup.js(익스텐션 popup창)으로 전송합니다.
+
+
+# 팝업 창에서 색상 데이터 정보를 시각화 하기
