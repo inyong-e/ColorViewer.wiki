@@ -167,3 +167,9 @@ https://github.com/inyong-e/ColorViewer/issues/15#issuecomment-667629110
 해당 기능에 대한 자세한 원리는 아래의 Issue를 확인해 주시기 바랍니다.
 
 https://github.com/inyong-e/ColorViewer/issues/17#issue-675070358
+
+---
+
+해당 프로젝트에 대해 궁금하신 사항은 jiy8319@gmail.com로 연락 주실 수 있습니다.
+
+감사합니다.
