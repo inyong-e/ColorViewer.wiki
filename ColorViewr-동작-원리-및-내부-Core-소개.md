@@ -87,3 +87,5 @@ canvas 데이터에서 각 픽셀 별 rgb 데이터를 추출하는 방법은 �
 ```
 const rgb = canvas.getContext("2d").getImageData(canvas.width, canvas.height);
 ```
+
+(작성 중)
